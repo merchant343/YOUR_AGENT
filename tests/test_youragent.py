@@ -69,6 +69,7 @@ def test_retries_once_when_llm_response_is_not_json(monkeypatch):
     assert result == {
         "items": [{"summary": "7일 이내 환불", "chunk_id": "chunk-1"}],
         "discarded_count": 0,
+        "stats": {"llm_calls": 2, "llm_failures": 0, "discarded_count": 0},
     }
 
 
@@ -90,6 +91,7 @@ def test_discards_invalid_items_and_records_count(monkeypatch):
     assert result == {
         "items": [{"summary": "7일 이내 환불", "chunk_id": "chunk-1"}],
         "discarded_count": 2,
+        "stats": {"llm_calls": 1, "llm_failures": 0, "discarded_count": 2},
     }
 
 
@@ -104,6 +106,7 @@ def test_uses_rule_based_fallback_when_api_key_is_missing(monkeypatch):
     assert result == {
         "items": [{"summary": _chunks()[0]["text"], "chunk_id": "chunk-1"}],
         "discarded_count": 0,
+        "stats": {"llm_calls": 0, "llm_failures": 0, "discarded_count": 0},
     }
 
 
@@ -120,5 +123,24 @@ def test_uses_rule_based_fallback_when_llm_call_fails(monkeypatch):
 
     assert result == {
         "items": [{"summary": _chunks()[0]["text"], "chunk_id": "chunk-1"}],
+        "discarded_count": 0,
+        "stats": {"llm_calls": 1, "llm_failures": 1, "discarded_count": 0},
+    }
+
+
+def test_exposes_call_failure_and_discard_counts_in_stats(monkeypatch):
+    monkeypatch.setenv("FACTCHAT_API_KEY", "test-key")
+
+    class FailingLLMClient:
+        def post(self, *_args, **_kwargs):
+            raise RuntimeError("service unavailable")
+
+    result = YourAgent(llm_client=FailingLLMClient()).search_and_summarize(
+        "환불", _chunks()
+    )
+
+    assert result["stats"] == {
+        "llm_calls": 1,
+        "llm_failures": 1,
         "discarded_count": 0,
     }
