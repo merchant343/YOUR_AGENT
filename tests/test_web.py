@@ -31,6 +31,13 @@ def test_web_answer_returns_summary_sources_and_stats():
     assert result["stats"]["llm_calls"] == 1
 
 
+def test_web_answer_declares_json_body():
+    app = create_app(FakeAgent())
+    route = next(route for route in app.routes if route.path == "/answer")
+
+    assert route.body_field is not None
+
+
 def test_web_answer_rejects_missing_question():
     endpoint = _endpoint()
 
