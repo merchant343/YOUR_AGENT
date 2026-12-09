@@ -21,3 +21,17 @@ python -m uvicorn app.web:app --reload
 
 응답에는 요약 항목, `chunk_id` 출처, `llm_calls`, `llm_failures`,
 `discarded_count` 통계가 포함됩니다.
+
+## Docker
+
+```powershell
+docker compose up --build
+```
+
+CI는 `main` push와 pull request에서 테스트 및 Docker 이미지 빌드를 수행합니다.
+`v*` 태그를 push하면 CD가 이미지를 GitHub Container Registry에 publish합니다.
+
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```

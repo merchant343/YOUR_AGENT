@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      FACTCHAT_API_KEY: ${FACTCHAT_API_KEY:-}
+    restart: unless-stopped
