@@ -7,6 +7,10 @@ from app.youragent import YourAgent
 def create_app(agent):
     app = FastAPI(title="YOUR_AGENT")
 
+    @app.get("/health")
+    async def health():
+        return {"status": "ok"}
+
     @app.post("/answer")
     async def answer(payload: dict = Body(...)):
         if not isinstance(payload, dict):
