@@ -42,10 +42,9 @@ GitHub Secrets에 다음 값을 설정해야 합니다.
 DOCKERHUB_USERNAME
 DOCKERHUB_TOKEN
 FACTCHAT_API_KEY
-FACTCHAT_MODEL
 DEPLOY_HOST
 DEPLOY_USER
 DEPLOY_SSH_KEY
 ```
 
-ChatKHU 주소와 모델명은 배포 서버의 환경변수로 설정합니다.
+ChatKHU 모델은 기본값 `gpt-6-luna`으로 설정되어 있습니다.

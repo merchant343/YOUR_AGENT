@@ -38,7 +38,7 @@ app = create_app(
                 "FACTCHAT_BASE_URL",
                 "https://factchat-cloud.mindlogic.ai/v1/gateway",
             ),
-            model=os.getenv("FACTCHAT_MODEL", ""),
+            model=os.getenv("FACTCHAT_MODEL", "gpt-6-luna"),
         )
     )
 )

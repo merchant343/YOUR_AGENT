@@ -55,7 +55,7 @@ jobs:
           CONTAINER_NAME: your-agent
           FACTCHAT_API_KEY: ${{ secrets.FACTCHAT_API_KEY }}
           FACTCHAT_BASE_URL: https://factchat-cloud.mindlogic.ai/v1/gateway
-          FACTCHAT_MODEL: ${{ secrets.FACTCHAT_MODEL }}
+          FACTCHAT_MODEL: gpt-6-luna
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
