@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import Body, FastAPI
 from fastapi.responses import JSONResponse
 
 from app.youragent import YourAgent
@@ -8,7 +8,7 @@ def create_app(agent):
     app = FastAPI(title="YOUR_AGENT")
 
     @app.post("/answer")
-    async def answer(payload):
+    async def answer(payload: dict = Body(...)):
         if not isinstance(payload, dict):
             return JSONResponse({"detail": "payload must be an object"}, status_code=400)
 
