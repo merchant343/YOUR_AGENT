@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      FACTCHAT_API_KEY: ${FACTCHAT_API_KEY:-}
+      FACTCHAT_BASE_URL: ${FACTCHAT_BASE_URL:-https://factchat-cloud.mindlogic.ai/v1/gateway}
+      FACTCHAT_MODEL: ${FACTCHAT_MODEL:-gpt-6-luna}
+    restart: unless-stopped
