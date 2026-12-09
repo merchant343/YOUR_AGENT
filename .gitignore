@@ -1,0 +1,5 @@
+.env
+data/
+materials/
+__pycache__/
+.pytest_cache/
