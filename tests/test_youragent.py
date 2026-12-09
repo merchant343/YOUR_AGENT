@@ -93,7 +93,8 @@ def test_discards_invalid_items_and_records_count(monkeypatch):
     }
 
 
-def test_uses_rule_based_fallback_when_api_key_is_missing():
+def test_uses_rule_based_fallback_when_api_key_is_missing(monkeypatch):
+    monkeypatch.delenv("FACTCHAT_API_KEY", raising=False)
     llm = SequenceLLMClient([])
     agent = YourAgent(llm_client=llm)
 
