@@ -1,6 +1,9 @@
+import os
+
 from fastapi import Body, FastAPI
 from fastapi.responses import JSONResponse
 
+from app.factchat import FactChatClient
 from app.youragent import YourAgent
 
 
@@ -28,4 +31,14 @@ def create_app(agent):
     return app
 
 
-app = create_app(YourAgent(llm_client=None))
+app = create_app(
+    YourAgent(
+        llm_client=FactChatClient(
+            base_url=os.getenv(
+                "FACTCHAT_BASE_URL",
+                "https://factchat-cloud.mindlogic.ai/v1/gateway",
+            ),
+            model=os.getenv("FACTCHAT_MODEL", ""),
+        )
+    )
+)

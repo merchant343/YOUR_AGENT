@@ -54,11 +54,13 @@ jobs:
           IMAGE: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/your-agent:latest
           CONTAINER_NAME: your-agent
           FACTCHAT_API_KEY: ${{ secrets.FACTCHAT_API_KEY }}
+          FACTCHAT_BASE_URL: https://factchat-cloud.mindlogic.ai/v1/gateway
+          FACTCHAT_MODEL: ${{ secrets.FACTCHAT_MODEL }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: IMAGE,CONTAINER_NAME,FACTCHAT_API_KEY
+          envs: IMAGE,CONTAINER_NAME,FACTCHAT_API_KEY,FACTCHAT_BASE_URL,FACTCHAT_MODEL
           script_stop: true
           script: |
             set -eu
@@ -72,10 +74,16 @@ jobs:
               docker rm -f "$CONTAINER_NAME" >/dev/null
             fi
             if ! docker run -d --name "$CONTAINER_NAME" --restart unless-stopped \
-              -p 8000:8000 -e FACTCHAT_API_KEY="$FACTCHAT_API_KEY" "$IMAGE" >/dev/null; then
+              -p 8000:8000 \
+              -e FACTCHAT_API_KEY="$FACTCHAT_API_KEY" \
+              -e FACTCHAT_BASE_URL="$FACTCHAT_BASE_URL" \
+              -e FACTCHAT_MODEL="$FACTCHAT_MODEL" "$IMAGE" >/dev/null; then
               if [ -n "$previous_image" ]; then
                 docker run -d --name "$CONTAINER_NAME" --restart unless-stopped \
-                  -p 8000:8000 -e FACTCHAT_API_KEY="$FACTCHAT_API_KEY" "$previous_image" >/dev/null
+                  -p 8000:8000 \
+                  -e FACTCHAT_API_KEY="$FACTCHAT_API_KEY" \
+                  -e FACTCHAT_BASE_URL="$FACTCHAT_BASE_URL" \
+                  -e FACTCHAT_MODEL="$FACTCHAT_MODEL" "$previous_image" >/dev/null
               fi
               exit 1
             fi
@@ -94,7 +102,10 @@ jobs:
               docker rm -f "$CONTAINER_NAME" >/dev/null || true
               if [ -n "$previous_image" ]; then
                 docker run -d --name "$CONTAINER_NAME" --restart unless-stopped \
-                  -p 8000:8000 -e FACTCHAT_API_KEY="$FACTCHAT_API_KEY" "$previous_image" >/dev/null
+                  -p 8000:8000 \
+                  -e FACTCHAT_API_KEY="$FACTCHAT_API_KEY" \
+                  -e FACTCHAT_BASE_URL="$FACTCHAT_BASE_URL" \
+                  -e FACTCHAT_MODEL="$FACTCHAT_MODEL" "$previous_image" >/dev/null
               fi
               exit 1
             fi
