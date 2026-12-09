@@ -29,9 +29,22 @@ docker compose up --build
 ```
 
 CI는 `main` push와 pull request에서 테스트 및 Docker 이미지 빌드를 수행합니다.
-`v*` 태그를 push하면 CD가 이미지를 GitHub Container Registry에 publish합니다.
+`v*` 태그를 push하면 CD가 이미지를 Docker Hub에 publish합니다.
 
 ```powershell
 git tag v1.0.0
 git push origin v1.0.0
 ```
+
+GitHub Secrets에 다음 값을 설정해야 합니다.
+
+```text
+DOCKERHUB_USERNAME
+DOCKERHUB_TOKEN
+FACTCHAT_API_KEY
+DEPLOY_HOST
+DEPLOY_USER
+DEPLOY_SSH_KEY
+```
+
+ChatKHU 주소와 모델명은 배포 서버의 환경변수로 설정합니다.
