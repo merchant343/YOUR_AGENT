@@ -44,3 +44,10 @@ def test_web_answer_rejects_missing_question():
     result = asyncio.run(endpoint({"chunks": []}))
 
     assert result.status_code == 400
+
+
+def test_health_endpoint_returns_ok():
+    app = create_app(FakeAgent())
+    endpoint = next(route.endpoint for route in app.routes if route.path == "/health")
+
+    assert asyncio.run(endpoint()) == {"status": "ok"}
