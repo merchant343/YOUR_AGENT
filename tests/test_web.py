@@ -51,3 +51,14 @@ def test_health_endpoint_returns_ok():
     endpoint = next(route.endpoint for route in app.routes if route.path == "/health")
 
     assert asyncio.run(endpoint()) == {"status": "ok"}
+
+
+def test_root_page_is_korean_user_interface():
+    app = create_app(FakeAgent())
+    endpoint = next(route.endpoint for route in app.routes if route.path == "/")
+
+    result = asyncio.run(endpoint())
+
+    assert result.status_code == 200
+    assert "자료 검색 및 요약" in result.body.decode("utf-8")
+    assert "질문" in result.body.decode("utf-8")
