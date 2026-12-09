@@ -18,7 +18,7 @@ class FactChatClient:
             "messages": [
                 {
                     "role": "system",
-                    "content": "Return JSON only. Preserve chunk_id for every evidence-based item.",
+                    "content": "JSON만 반환하세요. 한국어로 요약하고, 근거가 있는 모든 항목에 chunk_id를 포함하세요.",
                 },
                 {"role": "user", "content": prompt},
             ],
